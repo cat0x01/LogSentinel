@@ -1,0 +1,18 @@
+id: setuid_modification
+name: SETUID Bit Modification on Sensitive Files
+description: Detection of attempts to set SETUID bit on files for privilege escalation.
+version: 1
+enabled: true
+match:
+  source_types: [auditd, audit]
+  event_types: [file_attribute_change]
+  conditions:
+    - {field: operation, operator: regex, value: '(?i)chmod'}
+    - {field: permission_change, operator: regex, value: '(?i)(4[0-7]{3}|u\+s|g\+s)'}
+    - {field: path, operator: regex, value: '(?i)(/bin|/usr/bin|/sbin|/usr/sbin|\.sh$)'}
+severity: high
+risk_score: 75
+group_by: [uid, path]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Privilege Escalation, technique_id: T1548.001}
+recommendation: Regularly audit SETUID files. Use find to locate suspicious SETUID bits.

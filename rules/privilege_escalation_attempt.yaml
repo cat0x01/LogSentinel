@@ -1,0 +1,18 @@
+id: privilege_escalation_attempt
+name: Privilege Escalation Attempt - Non-Root User
+description: Detection of non-root user attempting to execute commands as root without proper authorization.
+version: 1
+enabled: true
+match:
+  source_types: [sudo, auth]
+  event_types: [sudo_authentication]
+  conditions:
+    - {field: username, operator: not_equals, value: root}
+    - {field: command, operator: regex, value: '(?i)(sudo|su\s+-|su\s+root|doas)'}
+    - {field: outcome, operator: equals, value: failure}
+severity: high
+risk_score: 70
+group_by: [username, source_ip]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Privilege Escalation, technique_id: T1548.003}
+recommendation: Verify if user should have sudo privileges. Review sudoers configuration.

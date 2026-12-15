@@ -1,0 +1,15 @@
+id: kernel_module_loaded
+name: Kernel Module Loaded
+description: Detects kernel module insertion activity recorded by the system.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(Loading kernel module|module .* loaded|modprobe.* inserted)'}]
+severity: medium
+risk_score: 50
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Persistence, technique_id: T1547.006}
+recommendation: Confirm the module is signed, expected, and associated with approved hardware or software.

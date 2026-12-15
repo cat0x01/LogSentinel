@@ -1,0 +1,12 @@
+id: user_created
+name: New User Created
+description: Audit log indicates account creation.
+version: 1
+enabled: true
+match: {source_types: [auditd], event_types: [user_created], conditions: []}
+severity: high
+risk_score: 70
+group_by: [username]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Persistence, technique_id: T1136}
+recommendation: Validate the new account against an approved change.

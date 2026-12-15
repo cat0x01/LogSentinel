@@ -1,0 +1,17 @@
+id: ssti_expression_language
+name: Server-Side Template Injection - Expression Language Payloads
+description: Detects SSTI payloads targeting Java expression language and template engines.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache, web_application]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(\$\{.*\}|#\{.*\}|\[\[.*\]\]|<%.*%>|<\?.*\?>|{%.*%}|{{.*}})'}
+    - {field: method, operator: equals, value: GET}
+severity: critical
+risk_score: 85
+group_by: [source_ip, path]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Implement strict input validation and output encoding. Use template engines with sandboxing.

@@ -1,0 +1,15 @@
+id: postgres_auth_failure
+name: PostgreSQL Authentication Failure
+description: Detects a failed PostgreSQL authentication event.
+version: 1
+enabled: true
+match:
+  source_types: [postgres]
+  event_types: [database_event]
+  conditions: [{field: outcome, operator: equals, value: failure}]
+severity: medium
+risk_score: 50
+group_by: [source_ip, username]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Credential Access, technique_id: T1110}
+recommendation: Review the client, database role, pg_hba policy, and adjacent attempts.

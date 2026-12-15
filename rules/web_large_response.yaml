@@ -1,0 +1,15 @@
+id: web_large_response
+name: Unusually Large Web Response
+description: Detects unusually large HTTP responses that may indicate bulk data access.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions: [{field: response_size, operator: greater_than_or_equal, value: 50000000}]
+severity: medium
+risk_score: 50
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Exfiltration, technique_id: T1041}
+recommendation: Validate the requested resource, client identity, and expected transfer size.

@@ -1,0 +1,15 @@
+id: network_interface_changed
+name: Network Interface State Changed
+description: Detects interfaces unexpectedly entering or leaving operational state.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(link is (down|not ready)|interface .* (disabled|deactivated))'}]
+severity: medium
+risk_score: 45
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Impact, technique_id: T1498}
+recommendation: Verify the interface change against network maintenance and host availability.

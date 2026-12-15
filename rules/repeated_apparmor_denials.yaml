@@ -1,0 +1,15 @@
+id: repeated_apparmor_denials
+name: Repeated AppArmor Denials
+description: Detects a burst of AppArmor policy violations.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: contains, value: 'apparmor="DENIED"'}]
+severity: high
+risk_score: 70
+group_by: [hostname]
+threshold: {count: 10, window_seconds: 300}
+mitre: {tactic: Defense Evasion, technique_id: T1562.001}
+recommendation: Correlate the denied operations and inspect the originating executable.

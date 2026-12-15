@@ -1,0 +1,15 @@
+id: postgres_bruteforce
+name: PostgreSQL Brute Force
+description: Detects repeated PostgreSQL authentication failures.
+version: 1
+enabled: true
+match:
+  source_types: [postgres]
+  event_types: [database_event]
+  conditions: [{field: outcome, operator: equals, value: failure}]
+severity: high
+risk_score: 70
+group_by: [source_ip]
+threshold: {count: 8, window_seconds: 300}
+mitre: {tactic: Credential Access, technique_id: T1110}
+recommendation: Restrict database exposure and investigate the source and targeted roles.

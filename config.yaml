@@ -1,0 +1,40 @@
+application:
+  name: LogSentinel
+  environment: development
+  debug: false
+  timezone: UTC
+database:
+  url: sqlite:///storage/logsentinel.db
+  echo: false
+web:
+  host: 127.0.0.1
+  port: 8000
+cli:
+  prompt: "logsentinel > "
+  page_size: 10
+  history_file: .logsentinel_history
+monitoring:
+  enabled: true
+  polling_interval: 0.5
+  process_existing_lines: false
+  queue_size: 10000
+  max_line_length: 65536
+detection:
+  rules_directory: rules
+  enabled: true
+  default_time_window: 300
+  correlation_enabled: true
+retention:
+  events_days: 30
+  alerts_days: 90
+sources:
+  - {name: system-journal, type: journal, path: system, parser: auto, enabled: true}
+  - {name: nginx-access, type: file, path: /var/log/nginx/access.log, parser: nginx, enabled: true}
+  - {name: nginx-error, type: file, path: /var/log/nginx/error.log, parser: web_error, enabled: true}
+  - {name: apache-access, type: file, path: /var/log/apache2/access.log, parser: apache, enabled: true}
+  - {name: apache-error, type: file, path: /var/log/apache2/error.log, parser: web_error, enabled: true}
+  - {name: package-dpkg, type: file, path: /var/log/dpkg.log, parser: package, enabled: true}
+  - {name: package-apt-history, type: file, path: /var/log/apt/history.log, parser: package, enabled: true}
+  - {name: postgresql, type: file, path: /var/log/postgresql/postgresql-18-main.log, parser: postgres, enabled: true}
+  - {name: vpn-daemon, type: file, path: /var/log/mullvad-vpn/daemon.log, parser: vpn, enabled: true}
+  - {name: mac-address-changes, type: file, path: /var/log/macchanger.log, parser: network, enabled: true}

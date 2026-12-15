@@ -1,0 +1,17 @@
+id: writable_system_binary
+name: Writable System Binary Detection
+description: Detection of system binaries or libraries with suspicious write permissions.
+version: 1
+enabled: true
+match:
+  source_types: [auditd, audit]
+  event_types: [file_attribute_change]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(/bin|/sbin|/usr/bin|/usr/sbin|/lib.*\.so)'}
+    - {field: permission_change, operator: regex, value: '(?i)(o\+w|g\+w|\d{3}[2367])'}
+severity: critical
+risk_score: 85
+group_by: [path, uid]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Privilege Escalation, technique_id: T1548.001}
+recommendation: Verify file integrity. Run checksums to detect tampering.

@@ -1,0 +1,15 @@
+id: ssh_success_after_bruteforce
+name: Successful Login After Brute Force
+description: A successful SSH login from an IP with recent failures.
+version: 1
+enabled: true
+match:
+  source_types: [ssh]
+  event_types: [ssh_authentication]
+  conditions: [{field: outcome, operator: equals, value: success}]
+severity: critical
+risk_score: 80
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 600}
+mitre: {tactic: Initial Access, technique_id: T1078}
+recommendation: Contain and validate the account session; review follow-on activity.

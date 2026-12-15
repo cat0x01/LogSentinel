@@ -1,0 +1,17 @@
+id: suspicious_process_execution
+name: Suspicious Process Execution
+description: Detection of suspicious processes like shells spawned from web servers or unusual privilege escalation tools.
+version: 1
+enabled: true
+match:
+  source_types: [auditd, kernel]
+  event_types: [process_execution]
+  conditions:
+    - {field: parent_process, operator: regex, value: '(?i)(apache|nginx|www-data|tomcat|mysql|postgres)'}
+    - {field: process, operator: regex, value: '(?i)(/bin/bash|/bin/sh|/bin/zsh|nc|ncat|netcat|/bin/python|perl|ruby)'}
+severity: high
+risk_score: 75
+group_by: [uid, parent_process, process]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Execution, technique_id: T1059}
+recommendation: Review web server configurations. Prevent shell access from web server processes.

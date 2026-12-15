@@ -1,0 +1,16 @@
+id: suspicious_web_path
+name: Suspicious Web Path
+description: Request targets a commonly exposed sensitive path.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(/\.env|/\.git|/wp-admin|/phpmyadmin|/server-status|/etc/passwd|/vendor/phpunit|/cgi-bin)'}
+severity: medium
+risk_score: 50
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Reconnaissance, technique_id: T1595}
+recommendation: Check whether sensitive paths are exposed and review surrounding requests.

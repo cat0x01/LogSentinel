@@ -1,0 +1,18 @@
+id: anomalous_auth_pattern
+name: Anomalous Authentication Pattern
+description: Detection of unusual authentication patterns like off-hours access or impossible travel.
+version: 1
+enabled: true
+match:
+  source_types: [ssh, auth]
+  event_types: [ssh_authentication]
+  conditions:
+    - {field: outcome, operator: equals, value: success}
+    - {field: hour, operator: regex, value: '^(0|1|2|3|4|5)$'}
+    - {field: username, operator: regex, value: '(?i)(admin|administrator|root|privileged)'}
+severity: high
+risk_score: 70
+group_by: [username, source_ip]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Initial Access, technique_id: T1078}
+recommendation: Enable MFA. Monitor off-hours access to privileged accounts.

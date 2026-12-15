@@ -1,0 +1,15 @@
+id: ftp_bruteforce
+name: FTP Authentication Brute Force
+description: Detects repeated failed FTP authentication attempts.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(vsftpd|proftpd|pure-ftpd).*(?:LOGIN FAILED|authentication failed|login incorrect)'}]
+severity: high
+risk_score: 70
+group_by: [hostname]
+threshold: {count: 8, window_seconds: 300}
+mitre: {tactic: Credential Access, technique_id: T1110}
+recommendation: Investigate the client address and disable or restrict FTP if it is not required.

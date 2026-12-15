@@ -1,0 +1,12 @@
+id: user_added_to_privileged_group
+name: Privileged Group Modification
+description: A privileged group was modified.
+version: 1
+enabled: true
+match: {source_types: [auditd], event_types: [group_modified], conditions: []}
+severity: critical
+risk_score: 90
+group_by: [username]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Persistence, technique_id: T1098}
+recommendation: Validate membership and remove unauthorized access.

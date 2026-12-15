@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block heading %}Event #{{event.id}}{% endblock %}{% block content %}
+<div class="detail-head"><div><span class="severity {{event.severity}}">{{event.severity.upper()}}</span><h2>{{event.event_type}}</h2><p style="color:#8291a8;margin:5px 0 0">{{event.source_name}} • {{event.timestamp}}</p></div></div>
+<div class="detail-grid"><article class="panel"><h3>Event Information</h3><dl><dt>Event ID</dt><dd><code>#{{event.id}}</code></dd><dt>UUID</dt><dd><code>{{event.uuid}}</code></dd><dt>Event Type</dt><dd>{{event.event_type}}</dd><dt>Category</dt><dd>{{event.category or '—'}}</dd><dt>Action</dt><dd>{{event.action or '—'}}</dd><dt>Outcome</dt><dd><span class="status {{event.outcome}}">{{event.outcome or '—'}}</span></dd></dl></article>
+<article class="panel"><h3>Source Information</h3><dl><dt>Source Name</dt><dd>{{event.source_name}}</dd><dt>Source Type</dt><dd>{{event.source_type}}</dd><dt>Parser</dt><dd>{{event.parser_name}} (v{{event.parser_version}})</dd><dt>Hostname</dt><dd><code>{{event.hostname or '—'}}</code></dd><dt>Source IP</dt><dd><code>{{event.source_ip or '—'}}</code></dd><dt>Source Port</dt><dd>{{event.source_port or '—'}}</dd></dl></article>
+<article class="panel"><h3>Network Information</h3><dl><dt>Destination IP</dt><dd><code>{{event.destination_ip or '—'}}</code></dd><dt>Destination Port</dt><dd>{{event.destination_port or '—'}}</dd></dl></article>
+<article class="panel"><h3>User & Process</h3><dl><dt>Username</dt><dd>{{event.username or '—'}}</dd><dt>Process Name</dt><dd><code>{{event.process_name or '—'}}</code></dd><dt>Process ID (PID)</dt><dd>{{event.process_id or '—'}}</dd></dl></article></div>
+<article class="panel"><h3>Message</h3><pre>{{event.message}}</pre></article>
+<article class="panel"><h3>Raw Log Entry</h3><pre>{{event.raw_log}}</pre></article>
+{% if event.metadata_json and event.metadata_json != '{}' %}<article class="panel"><h3>Payload & Command Details</h3><pre id="metadata">{{event.metadata_json}}</pre></article>{% endif %}
+<article class="panel"><h3>Timing Information</h3><dl><dt>Event Timestamp</dt><dd>{{event.timestamp}}</dd><dt>Received At</dt><dd>{{event.received_at}}</dd><dt>Created At</dt><dd>{{event.created_at}}</dd></dl></article>
+<article class="panel"><h3>Technical Details</h3><dl><dt>Fingerprint</dt><dd><code>{{event.fingerprint}}</code></dd><dt>Severity</dt><dd><span class="severity {{event.severity}}">{{event.severity}}</span></dd></dl></article>
+<script>
+  try{const meta=JSON.parse(document.getElementById('metadata').textContent);document.getElementById('metadata').textContent=JSON.stringify(meta,null,2);}catch(e){}
+</script>
+{% endblock %}

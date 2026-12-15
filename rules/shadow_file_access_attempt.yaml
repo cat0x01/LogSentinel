@@ -1,0 +1,19 @@
+id: shadow_file_access_attempt
+name: Unauthorized /etc/shadow or /etc/sudoers Access Attempt
+description: Detection of attempts to read sensitive privilege escalation files.
+version: 1
+enabled: true
+match:
+  source_types: [audit, auditd]
+  event_types: [file_access]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(/etc/shadow|/etc/sudoers|/etc/passwd)'}
+    - {field: uid, operator: not_equals, value: '0'}
+    - {field: access_type, operator: equals, value: read}
+    - {field: result, operator: equals, value: failure}
+severity: high
+risk_score: 75
+group_by: [uid, username]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Privilege Escalation, technique_id: T1548.001}
+recommendation: Ensure only root can access /etc/shadow and /etc/sudoers. Check file permissions with ls -la.

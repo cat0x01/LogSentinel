@@ -1,0 +1,16 @@
+id: web_xxe_probe
+name: XML External Entity Indicator
+description: Detects XML entity and external DTD payload markers in URL-encoded requests.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(<!DOCTYPE|%3c!DOCTYPE|<!ENTITY|%3c!ENTITY|SYSTEM(?:%20|\+)[''\"]?file:)'}
+severity: high
+risk_score: 80
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Disable external entity resolution and inspect XML-processing endpoints for exposure.

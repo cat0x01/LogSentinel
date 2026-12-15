@@ -1,0 +1,16 @@
+id: web_directory_fuzzing
+name: Directory and File Fuzzing
+description: Detects rapid requests for many missing paths, consistent with directory brute forcing or content fuzzing.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: status_code, operator: in, value: [404, 403]}
+severity: high
+risk_score: 65
+group_by: [source_ip]
+threshold: {count: 40, window_seconds: 60}
+mitre: {tactic: Reconnaissance, technique_id: T1595}
+recommendation: Review the distinct paths and user agent; rate-limit or block unauthorized discovery tooling.

@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}LogSentinel{% endblock %}</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="/static/css/app.css" rel="stylesheet">
+<link href="/static/css/event_details.css" rel="stylesheet"></head>
+<body><aside class="sidebar"><a class="brand" href="/"><span class="brand-mark">LS</span><span>LogSentinel<small>SOC COMMAND</small></span></a>
+<nav>{% for href,icon,label,key in [('/','grid','Dashboard','dashboard'),('/alerts','shield-exclamation','Alerts','alerts'),('/events','activity','Events','events'),('/incidents','diagram-3','Incidents','incidents'),('/rules','funnel','Detection Rules','rules'),('/sources','hdd-network','Log Sources','sources'),('/health','heart-pulse','System Health','health')] %}
+<a href="{{href}}" class="{{'active' if active==key else ''}}"><i class="bi bi-{{icon}}"></i>{{label}}</a>{% endfor %}</nav>
+<div class="side-foot"><span class="pulse"></span> Engine online</div></aside>
+<main><header><button class="menu btn" aria-label="Toggle navigation"><i class="bi bi-list"></i></button><div><span class="eyebrow">DEFENSIVE SECURITY OPERATIONS</span><h1>{% block heading %}Dashboard{% endblock %}</h1></div><div class="live"><span class="pulse"></span> LIVE</div></header>
+<section class="content">{% block content %}{% endblock %}</section></main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/event_details.js"></script>
+{% block scripts %}{% endblock %}</body></html>

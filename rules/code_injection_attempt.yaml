@@ -1,0 +1,17 @@
+id: code_injection_attempt
+name: Runtime Code Injection Attempt
+description: Detection of runtime code injection via ptrace, process injection, or DLL injection patterns.
+version: 1
+enabled: true
+match:
+  source_types: [auditd, kernel]
+  event_types: [system_call]
+  conditions:
+    - {field: syscall, operator: regex, value: '(?i)(ptrace|process_vm_writev|memfd_create|mmap|mprotect)'}
+    - {field: target_process, operator: not_equals, value: self}
+severity: critical
+risk_score: 85
+group_by: [uid, source_process]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Privilege Escalation, technique_id: T1543}
+recommendation: Use security modules like AppArmor/SELinux. Disable ptrace for unprivileged users.

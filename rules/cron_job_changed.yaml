@@ -1,0 +1,15 @@
+id: cron_job_changed
+name: Scheduled Task Modification
+description: Detects creation or modification activity involving cron scheduling.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(crontab.*(replace|install|edit)|cron.*RELOAD|anacron.*updated)'}]
+severity: high
+risk_score: 65
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Persistence, technique_id: T1053.003}
+recommendation: Review the resulting schedule, owner, command, and change authorization.

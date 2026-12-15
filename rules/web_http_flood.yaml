@@ -1,0 +1,15 @@
+id: web_http_flood
+name: HTTP Request Flood From Client
+description: Detects more than 10 HTTP requests from one client within one minute, which can indicate an application-layer DDoS attempt.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions: [{field: method, operator: in, value: [GET, POST, HEAD, OPTIONS]}]
+severity: high
+risk_score: 75
+group_by: [source_ip]
+threshold: {count: 11, window_seconds: 60}
+mitre: {tactic: Impact, technique_id: T1499}
+recommendation: Validate the client and URI distribution; apply upstream rate limits, caching, and DDoS controls as appropriate.

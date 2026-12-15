@@ -1,0 +1,17 @@
+id: user_deletion_modification
+name: User Account Deletion or Modification
+description: Detection of user account deletion, disabling, or shell changes by non-admin users.
+version: 1
+enabled: true
+match:
+  source_types: [auditd, audit]
+  event_types: [account_modification]
+  conditions:
+    - {field: operation, operator: regex, value: '(?i)(userdel|usermod|chsh|passwd -l|passwd -u|deluser)'}
+    - {field: uid, operator: not_equals, value: '0'}
+severity: high
+risk_score: 75
+group_by: [uid, target_user]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Defense Evasion, technique_id: T1531}
+recommendation: Restrict account management commands to authorized admins only.

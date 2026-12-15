@@ -1,0 +1,17 @@
+id: firewall_rule_manipulation
+name: Firewall Rule Manipulation Attempt
+description: Detection of attempts to modify firewall rules (iptables, ufw, firewalld).
+version: 1
+enabled: true
+match:
+  source_types: [auditd, audit, kernel]
+  event_types: [command_execution, system_call]
+  conditions:
+    - {field: command, operator: regex, value: '(?i)(iptables|ufw|firewall-cmd|firewalld|nftables|modprobe.*ipt_|iptable_)'}
+    - {field: uid, operator: not_equals, value: '0'}
+severity: critical
+risk_score: 85
+group_by: [uid]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Defense Evasion, technique_id: T1562}
+recommendation: Restrict firewall management to authorized admins only.

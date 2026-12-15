@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block heading %}Alert #{{alert.id}}{% endblock %}{% block content %}
+<div class="detail-head"><div><span class="severity {{alert.severity}}">{{alert.severity}}</span><h2>{{alert.title}}</h2><p>{{alert.description}}</p></div><div class="risk"><strong>{{alert.risk_score|int}}</strong><span>RISK</span></div></div>
+<div class="detail-grid"><article class="panel"><h3>Investigation</h3><dl><dt>Status</dt><dd><span class="status {{alert.status}}">{{alert.status}}</span></dd><dt>Rule</dt><dd>{{alert.rule_name}}</dd><dt>Source IP</dt><dd><code>{{alert.source_ip or '—'}}</code></dd><dt>Username</dt><dd>{{alert.username or '—'}}</dd><dt>Hostname</dt><dd>{{alert.hostname or '—'}}</dd><dt>Occurrences</dt><dd>{{alert.occurrence_count}}</dd><dt>MITRE</dt><dd>{{alert.mitre_tactic or '—'}} · {{alert.mitre_technique or '—'}}</dd>{% if alert.event_id %}<dt>Linked Event</dt><dd><a href="/events/{{alert.event_id}}" class="link">View Event #{{alert.event_id}} →</a></dd>{% endif %}</dl></article>
+<article class="panel"><h3>Response guidance</h3><p>{{alert.recommendation}}</p><h3>Evidence</h3><pre id="evidence-json">{{alert.evidence_json}}</pre></article></div>
+<article class="panel"><h3>Comments</h3>{% for c in comments %}<div class="comment"><strong>{{c.author}}</strong><span>{{c.created_at}}</span><p>{{c.content}}</p></div>{% else %}<p class="muted">No analyst comments.</p>{% endfor %}</article>
+<script>
+  try {
+    const evidenceEl = document.getElementById('evidence-json');
+    const evidence = JSON.parse(evidenceEl.textContent);
+    evidenceEl.textContent = JSON.stringify(evidence, null, 2);
+  } catch (e) {}
+</script>
+<style>
+  .link { color: #0066cc; text-decoration: none; font-weight: 600; }
+  .link:hover { text-decoration: underline; }
+</style>
+{% endblock %}

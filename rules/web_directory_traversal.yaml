@@ -1,0 +1,15 @@
+id: web_directory_traversal
+name: Web Directory Traversal
+description: Detects encoded or plain parent-directory traversal in HTTP paths.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions: [{field: path, operator: regex, value: '(?i)(\.\./|%2e%2e(?:%2f|/)|%252e%252e)'}]
+severity: high
+risk_score: 70
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Review path normalization, application exposure, and the complete source-IP request sequence.

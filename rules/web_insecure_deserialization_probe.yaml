@@ -1,0 +1,16 @@
+id: web_insecure_deserialization_probe
+name: Insecure Deserialization Indicator
+description: Detects serialized-object and gadget-chain markers exposed in HTTP request paths or query strings.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(?:O:\d+:|rO0AB|ysoserial|__reduce__|java\.lang\.Runtime|ObjectInputStream)'}
+severity: high
+risk_score: 80
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Review deserialization endpoints and reject untrusted serialized data; inspect application logs for class-loading or execution errors.

@@ -1,0 +1,15 @@
+id: web_4xx_flood
+name: HTTP 4xx Error Flood
+description: Detects a burst of client-error responses from one source, often caused by automated probing or abusive traffic.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions: [{field: status_code, operator: regex, value: '^(400|401|403|404|405|408|409|413|414|429)$'}]
+severity: high
+risk_score: 70
+group_by: [source_ip]
+threshold: {count: 100, window_seconds: 60}
+mitre: {tactic: Reconnaissance, technique_id: T1595}
+recommendation: Inspect requested URIs and enforce rate limiting or a WAF challenge for the source if it is not authorized.

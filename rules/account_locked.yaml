@@ -1,0 +1,15 @@
+id: account_locked
+name: User Account Locked
+description: Detects an account lock caused by authentication policy.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(account locked|authentication failure.*maximum retries|pam_faillock.*locked)'}]
+severity: high
+risk_score: 65
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Credential Access, technique_id: T1110}
+recommendation: Determine whether the lockout resulted from attack activity or an expected user error.

@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block heading %}System health{% endblock %}{% block content %}<div class="health-grid">{% for key,value in health.items() %}<article class="panel"><span>{{key|replace('_',' ')}}</span><strong>{{value}}</strong></article>{% endfor %}</div>{% endblock %}

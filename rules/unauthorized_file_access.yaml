@@ -1,0 +1,18 @@
+id: unauthorized_file_access
+name: Unauthorized File Access Attempts
+description: Detection of attempts to access restricted files and directories.
+version: 1
+enabled: true
+match:
+  source_types: [auditd, audit]
+  event_types: [file_access]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(/root/|/home/.*/.ssh|\.ssh/|authorized_keys|id_rsa|private_key)'}
+    - {field: result, operator: equals, value: failure}
+    - {field: uid, operator: not_equals, value: '0'}
+severity: high
+risk_score: 70
+group_by: [uid, username, path]
+threshold: {count: 3, window_seconds: 300}
+mitre: {tactic: Credential Access, technique_id: T1555}
+recommendation: Review file permissions. Restrict access to sensitive directories and SSH keys.

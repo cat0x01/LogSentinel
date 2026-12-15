@@ -1,0 +1,15 @@
+id: firewall_denied_connection
+name: Firewall Denied Connection
+description: Detects kernel or firewall log entries for denied network traffic.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)\b(UFW BLOCK|IN=.*OUT=.*(DROP|REJECT)|firewalld.*DENIED)\b'}]
+severity: low
+risk_score: 30
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Initial Access, technique_id: T1133}
+recommendation: Review source, destination, port, interface, and repetition before changing firewall policy.

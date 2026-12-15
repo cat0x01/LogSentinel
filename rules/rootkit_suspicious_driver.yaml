@@ -1,0 +1,16 @@
+id: rootkit_suspicious_driver
+name: Rootkit or Suspicious Driver Loading
+description: Detection of suspicious kernel module loading or LKM rootkit indicators.
+version: 1
+enabled: true
+match:
+  source_types: [kernel, auditd]
+  event_types: [kernel_module_loaded, system_call]
+  conditions:
+    - {field: message, operator: regex, value: '(?i)(insmod|modprobe|rmmod|hidden|stealth|rootkit|LD_PRELOAD|preload)'}
+severity: critical
+risk_score: 95
+group_by: [module_name, uid]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Persistence, technique_id: T1547.006}
+recommendation: Run rootkit hunter (rkhunter, chkrootkit). Check loaded modules with lsmod.

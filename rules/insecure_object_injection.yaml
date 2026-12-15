@@ -1,0 +1,16 @@
+id: insecure_object_injection
+name: Insecure Object Injection/Gadget Chain Detection
+description: Detection of object injection and gadget chain exploitation attempts.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(O:\d+:|a:\d+:|phpggigolo|ysoserial|__wakeup|__destruct|POP|gadget)'}
+severity: high
+risk_score: 75
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Update PHP/Java frameworks. Disable dangerous serialization. Use object input filters.

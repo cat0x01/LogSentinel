@@ -1,0 +1,15 @@
+id: sudoers_change
+name: Sudoers Configuration Change
+description: Detects log messages indicating sudoers file modification or validation.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(/etc/sudoers|sudoers\.d).*(changed|modified|written|syntax)'}]
+severity: critical
+risk_score: 85
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Privilege Escalation, technique_id: T1548.003}
+recommendation: Review the exact policy diff and validate the responsible administrator.

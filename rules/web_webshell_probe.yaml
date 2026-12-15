@@ -1,0 +1,16 @@
+id: web_webshell_probe
+name: Web Shell Probe or Access Attempt
+description: Detects requests for common web-shell names and command-capable script parameters.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)/(?:cmd|shell|webshell|wso|c99|r57|b374k|filesman|upload)[a-z0-9_.-]*\.(?:php[345]?|phtml|asp(?:x)?|jsp|cgi)(?:\?|$)|[?&](?:cmd|command|exec|system|shell|passthru)='}
+severity: critical
+risk_score: 85
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Persistence, technique_id: T1505.003}
+recommendation: Inspect the requested file and document root for unauthorized scripts; preserve evidence before removal.

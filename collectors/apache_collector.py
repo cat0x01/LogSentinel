@@ -1,0 +1,1 @@
+from collectors.file_collector import FileCollector as ApacheCollector

@@ -1,0 +1,15 @@
+id: smb_auth_bruteforce
+name: SMB Authentication Brute Force
+description: Detects repeated failed NTLM or Samba authentication events.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(smbd|samba|ntlm).*(?:authentication.*failed|logon failure|failed password)'}]
+severity: high
+risk_score: 70
+group_by: [hostname]
+threshold: {count: 8, window_seconds: 300}
+mitre: {tactic: Credential Access, technique_id: T1110}
+recommendation: Review source hosts and account targets, and limit SMB access to trusted networks.

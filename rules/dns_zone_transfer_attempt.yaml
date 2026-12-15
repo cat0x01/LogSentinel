@@ -1,0 +1,15 @@
+id: dns_zone_transfer_attempt
+name: DNS Zone Transfer Attempt
+description: Detects AXFR or IXFR requests recorded by DNS server logs.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)\b(AXFR|IXFR|zone transfer)\b'}]
+severity: high
+risk_score: 70
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Discovery, technique_id: T1590}
+recommendation: Confirm the requester is an authorized secondary DNS server and restrict zone transfers by ACL.

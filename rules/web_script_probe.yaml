@@ -1,0 +1,15 @@
+id: web_script_probe
+name: Suspicious Script Probe
+description: Detects probing for common executable script extensions.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions: [{field: path, operator: regex, value: '(?i)\.(?:php[345]?|asp|aspx|jsp|cgi)(?:\?|$)'}]
+severity: low
+risk_score: 35
+group_by: [source_ip]
+threshold: {count: 10, window_seconds: 180}
+mitre: {tactic: Reconnaissance, technique_id: T1595}
+recommendation: Determine whether the requested technologies exist on this server.

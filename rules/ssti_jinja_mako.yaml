@@ -1,0 +1,16 @@
+id: ssti_jinja_mako
+name: Server-Side Template Injection - Jinja2/Mako Payloads
+description: Detects SSTI attacks targeting Python template engines (Jinja2, Mako).
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache, web_application]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(\{\{.*?(__import__|config|self\..*?_\\__.*?_\\__)\}?\}|{%.*?(if|for|set).*?%}|{#.*?#})'}
+severity: critical
+risk_score: 85
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Validate and sanitize all user inputs. Use content security policies.

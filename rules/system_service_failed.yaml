@@ -1,0 +1,15 @@
+id: system_service_failed
+name: System Service Failed
+description: Detects a systemd unit entering a failed state.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(Failed to start|unit .* entered failed state|Main process exited.*status=[1-9])'}]
+severity: medium
+risk_score: 50
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Impact, technique_id: T1489}
+recommendation: Inspect the failed unit, its dependencies, and recent administrative changes.

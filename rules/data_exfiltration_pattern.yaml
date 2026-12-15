@@ -1,0 +1,18 @@
+id: data_exfiltration_pattern
+name: Data Exfiltration Pattern Detection
+description: Detection of potential data exfiltration through unusual transfer patterns or sizes.
+version: 1
+enabled: true
+match:
+  source_types: [firewall, netflow]
+  event_types: [network_traffic]
+  conditions:
+    - {field: bytes_out, operator: greater_than, value: '1073741824'}
+    - {field: duration_seconds, operator: less_than, value: '300'}
+    - {field: destination_port, operator: not_equals, value: '22'}
+severity: high
+risk_score: 75
+group_by: [source_ip, destination_ip]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Exfiltration, technique_id: T1041}
+recommendation: Implement DLP solutions. Monitor unusual outbound traffic.

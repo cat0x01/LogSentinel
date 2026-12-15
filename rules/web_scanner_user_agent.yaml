@@ -1,0 +1,15 @@
+id: web_scanner_user_agent
+name: Web Scanner User Agent
+description: Identifies common automated security scanners in HTTP user agents.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions: [{field: user_agent, operator: regex, value: '(?i)(sqlmap|nikto|nmap|masscan|nuclei|gobuster|dirbuster|wpscan|acunetix|nessus)'}]
+severity: medium
+risk_score: 55
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Reconnaissance, technique_id: T1595}
+recommendation: Confirm whether the scanner is authorized and review all requests from the source.

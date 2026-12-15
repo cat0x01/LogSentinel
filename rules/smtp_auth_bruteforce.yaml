@@ -1,0 +1,15 @@
+id: smtp_auth_bruteforce
+name: SMTP Authentication Brute Force
+description: Detects repeated SMTP SASL or authentication failures in mail service logs.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(postfix|dovecot|exim).*(?:SASL.*authentication failed|auth(?:entication)? failed|login failed)'}]
+severity: high
+risk_score: 70
+group_by: [hostname]
+threshold: {count: 8, window_seconds: 300}
+mitre: {tactic: Credential Access, technique_id: T1110}
+recommendation: Review the targeted accounts and source IPs in mail logs; apply account protection and connection rate limits.

@@ -1,0 +1,15 @@
+id: kernel_segfault
+name: Repeated Process Segmentation Faults
+description: Detects repeated process crashes recorded by the kernel.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: contains, value: segfault at}]
+severity: medium
+risk_score: 50
+group_by: [hostname]
+threshold: {count: 3, window_seconds: 300}
+mitre: {tactic: Impact, technique_id: T1499}
+recommendation: Identify the crashing binary and inspect package integrity and triggering input.

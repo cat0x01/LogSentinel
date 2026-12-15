@@ -1,0 +1,15 @@
+id: kernel_out_of_memory
+name: Kernel Out of Memory Kill
+description: Detects Linux OOM killer activity.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(out of memory: kill process|oom-kill|Killed process \d+)'}]
+severity: high
+risk_score: 70
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Impact, technique_id: T1499}
+recommendation: Identify the killed process and determine whether resource exhaustion was malicious or operational.

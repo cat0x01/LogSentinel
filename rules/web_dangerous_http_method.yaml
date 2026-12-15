@@ -1,0 +1,15 @@
+id: web_dangerous_http_method
+name: Dangerous HTTP Method
+description: Detects rarely expected methods that can alter or probe web resources.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions: [{field: method, operator: in, value: [TRACE, TRACK, CONNECT, PUT, DELETE]}]
+severity: high
+risk_score: 65
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Verify allowed HTTP methods and inspect the affected resource.

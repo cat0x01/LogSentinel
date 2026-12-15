@@ -1,0 +1,16 @@
+id: ldap_injection_attempt
+name: LDAP Injection Attempt
+description: Detects LDAP injection payloads in HTTP requests targeting LDAP backends.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(\*\)\(&|ldap|uid=\*|admin\*|cn=\*|objectClass=\*)'}
+severity: high
+risk_score: 70
+group_by: [source_ip]
+threshold: {count: 3, window_seconds: 300}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Validate and escape LDAP queries. Use parameterized LDAP libraries.

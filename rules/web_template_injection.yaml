@@ -1,0 +1,16 @@
+id: web_template_injection
+name: Server-Side Template Injection Indicator
+description: Detects common expression-language payload markers in HTTP request paths.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(\{\{.*(?:7\*7|config|self)|%7b%7b.*(?:7%2a7|config|self)|\$\{(?:7\*7|jndi:))'}
+severity: high
+risk_score: 80
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Review template rendering boundaries and prevent untrusted data from being interpreted as templates.

@@ -1,0 +1,16 @@
+id: os_command_injection_advanced
+name: OS Command Injection - Advanced Payloads
+description: Detects advanced command injection patterns including command chaining and obfuscation.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache, web_application]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(;.*(?:cat|ls|whoami|id|curl|wget|nc|bash|sh)|`.*`|\$\(.*\)|&&|\\||>|<|&)'}
+severity: high
+risk_score: 75
+group_by: [source_ip]
+threshold: {count: 2, window_seconds: 300}
+mitre: {tactic: Execution, technique_id: T1059}
+recommendation: Implement input validation and output encoding. Use allowlists for command parameters.

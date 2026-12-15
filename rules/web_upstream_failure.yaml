@@ -1,0 +1,15 @@
+id: web_upstream_failure
+name: Web Upstream Failure
+description: Detects proxy upstream connection and timeout failures.
+version: 1
+enabled: true
+match:
+  source_types: [web_error]
+  event_types: [web_server_error]
+  conditions: [{field: message, operator: regex, value: '(?i)(upstream timed out|connect\(\) failed.*upstream|connection refused.*upstream)'}]
+severity: high
+risk_score: 65
+group_by: [hostname]
+threshold: {count: 3, window_seconds: 180}
+mitre: {tactic: Impact, technique_id: T1499}
+recommendation: Check backend availability and correlate failures with client request patterns.

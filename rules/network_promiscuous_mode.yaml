@@ -1,0 +1,15 @@
+id: network_promiscuous_mode
+name: Interface Entered Promiscuous Mode
+description: Detects a network interface entering promiscuous mode.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(entered promiscuous mode|promiscuous mode enabled)'}]
+severity: high
+risk_score: 75
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Credential Access, technique_id: T1040}
+recommendation: Confirm packet capture activity is authorized and identify the initiating process.

@@ -1,0 +1,15 @@
+id: ssh_bruteforce
+name: SSH Brute Force
+description: Five SSH failures from one source within two minutes.
+version: 1
+enabled: true
+match:
+  source_types: [ssh]
+  event_types: [ssh_authentication]
+  conditions: [{field: outcome, operator: equals, value: failure}]
+severity: high
+risk_score: 65
+group_by: [source_ip]
+threshold: {count: 5, window_seconds: 120}
+mitre: {tactic: Credential Access, technique_id: T1110}
+recommendation: Validate the source, account exposure, and subsequent logins.

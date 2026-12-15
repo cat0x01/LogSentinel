@@ -1,0 +1,17 @@
+id: package_security_tool_removed
+name: Security Package Removed
+description: Detects removal of common host security packages.
+version: 1
+enabled: true
+match:
+  source_types: [package]
+  event_types: [package_change]
+  conditions:
+    - {field: operation, operator: in, value: [remove, purge]}
+    - {field: package, operator: regex, value: '(?i)(auditd|apparmor|ufw|firewalld|fail2ban|openssh-server|clamav)'}
+severity: critical
+risk_score: 90
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Defense Evasion, technique_id: T1562.001}
+recommendation: Confirm authorization and restore the security package if removal was unexpected.

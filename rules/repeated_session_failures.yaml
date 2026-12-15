@@ -1,0 +1,15 @@
+id: repeated_session_failures
+name: Repeated Login Session Failures
+description: Detects repeated non-SSH Linux login authentication failures.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(login: authentication failure|FAILED LOGIN|pam_unix\(login:auth\).*failure)'}]
+severity: high
+risk_score: 65
+group_by: [hostname]
+threshold: {count: 5, window_seconds: 300}
+mitre: {tactic: Credential Access, technique_id: T1110}
+recommendation: Review console or display-manager login attempts and targeted accounts.

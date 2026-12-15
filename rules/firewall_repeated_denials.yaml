@@ -1,0 +1,15 @@
+id: firewall_repeated_denials
+name: Repeated Firewall Denials
+description: Detects a burst of firewall-denied traffic.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(UFW BLOCK|DROP|REJECT|DENIED)'}]
+severity: high
+risk_score: 65
+group_by: [hostname]
+threshold: {count: 30, window_seconds: 120}
+mitre: {tactic: Reconnaissance, technique_id: T1046}
+recommendation: Identify source and destination tuples and determine whether this is scanning or misconfiguration.

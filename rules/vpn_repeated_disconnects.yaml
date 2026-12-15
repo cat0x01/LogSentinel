@@ -1,0 +1,15 @@
+id: vpn_repeated_disconnects
+name: Repeated VPN Disconnections
+description: Detects recurring VPN tunnel or connection failures.
+version: 1
+enabled: true
+match:
+  source_types: [vpn]
+  event_types: [vpn_connection]
+  conditions: [{field: outcome, operator: equals, value: failure}]
+severity: medium
+risk_score: 50
+group_by: [hostname]
+threshold: {count: 5, window_seconds: 300}
+mitre: {tactic: Impact, technique_id: T1498}
+recommendation: Review tunnel health, endpoint reachability, and firewall changes.

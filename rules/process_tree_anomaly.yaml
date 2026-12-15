@@ -1,0 +1,18 @@
+id: process_tree_anomaly
+name: Suspicious Process Tree Anomaly
+description: Detection of unusual parent-child process relationships indicating exploitation.
+version: 1
+enabled: true
+match:
+  source_types: [auditd, kernel]
+  event_types: [process_execution]
+  conditions:
+    - {field: parent_process, operator: regex, value: '(?i)(sshd|apache|nginx|java|mysql|postgres|systemd)'}
+    - {field: process, operator: regex, value: '(?i)(/bin/bash|/bin/sh|/bin/zsh|nc|ncat|perl|python)'}
+    - {field: ppid_anomaly, operator: equals, value: true}
+severity: high
+risk_score: 80
+group_by: [uid, parent_process, process]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Execution, technique_id: T1059}
+recommendation: Monitor process spawning. Use process whitelisting for system services.

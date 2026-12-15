@@ -1,0 +1,16 @@
+id: http_request_smuggling
+name: HTTP Request Smuggling Attempt
+description: Detects HTTP request smuggling attacks including CL.TE and TE.CL attacks.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: headers, operator: regex, value: '(?i)(Transfer-Encoding.*Content-Length|Content-Length.*Transfer-Encoding|chunked.*\d+|dual-header)'}
+severity: high
+risk_score: 75
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Update web server. Configure proper request header validation.

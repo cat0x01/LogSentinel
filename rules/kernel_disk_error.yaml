@@ -1,0 +1,18 @@
+id: kernel_disk_error
+name: Disk or Filesystem Error
+description: Detects serious block-device or filesystem errors.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  condition_mode: any
+  conditions:
+    - {field: message, operator: regex, value: '(?i)(I/O error|Buffer I/O error|EXT4-fs error|XFS.*corruption)'}
+    - {field: message, operator: contains, value: Remounting filesystem read-only}
+severity: high
+risk_score: 70
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Impact, technique_id: T1565.001}
+recommendation: Preserve evidence, inspect drive health, and protect data before remediation.

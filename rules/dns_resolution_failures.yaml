@@ -1,0 +1,15 @@
+id: dns_resolution_failures
+name: Repeated DNS Resolution Failures
+description: Detects bursts of resolver failures that can indicate disruption or bad configuration.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(temporary failure in name resolution|DNS.*(failed|timeout)|SERVFAIL)'}]
+severity: medium
+risk_score: 45
+group_by: [hostname]
+threshold: {count: 10, window_seconds: 300}
+mitre: {tactic: Command and Control, technique_id: T1071.004}
+recommendation: Review resolver health, queried names, and recent network changes.

@@ -1,0 +1,15 @@
+id: web_server_errors
+name: Repeated HTTP Server Errors
+description: Detects repeated HTTP 500-series responses from one client.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions: [{field: status_code, operator: greater_than_or_equal, value: 500}]
+severity: medium
+risk_score: 50
+group_by: [source_ip]
+threshold: {count: 5, window_seconds: 120}
+mitre: {tactic: Impact, technique_id: T1499}
+recommendation: Correlate application errors with the client's request paths and backend logs.

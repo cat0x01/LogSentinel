@@ -1,0 +1,1 @@
+"""LogSentinel web UI."""

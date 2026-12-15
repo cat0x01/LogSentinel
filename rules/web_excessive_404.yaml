@@ -1,0 +1,15 @@
+id: web_excessive_404
+name: Excessive HTTP Not Found Responses
+description: Detects repeated missing-path requests consistent with content discovery.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions: [{field: status_code, operator: equals, value: 404}]
+severity: medium
+risk_score: 45
+group_by: [source_ip]
+threshold: {count: 20, window_seconds: 120}
+mitre: {tactic: Reconnaissance, technique_id: T1595}
+recommendation: Review requested paths and rate-limit abusive discovery activity.

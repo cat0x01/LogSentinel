@@ -1,0 +1,17 @@
+id: web_admin_login_failures
+name: Repeated Web Admin Login Failures
+description: Detects repeated failed responses against administrative login paths.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)/(admin|login|signin|wp-login)'}
+    - {field: status_code, operator: in, value: [401, 403]}
+severity: high
+risk_score: 65
+group_by: [source_ip]
+threshold: {count: 8, window_seconds: 300}
+mitre: {tactic: Credential Access, technique_id: T1110}
+recommendation: Review the target account surface and apply rate limiting or MFA.

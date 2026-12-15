@@ -1,0 +1,17 @@
+id: ssh_root_login
+name: Root SSH Login
+description: Successful SSH authentication as root.
+version: 1
+enabled: true
+match:
+  source_types: [ssh]
+  event_types: [ssh_authentication]
+  conditions:
+    - {field: outcome, operator: equals, value: success}
+    - {field: username, operator: equals, value: root}
+severity: high
+risk_score: 65
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Initial Access, technique_id: T1078}
+recommendation: Confirm the root session is authorized.

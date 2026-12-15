@@ -1,0 +1,16 @@
+id: web_xss_pattern
+name: Cross-Site Scripting Indicator
+description: Detects common reflected or stored XSS payload markers in HTTP request paths and query strings.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(<\s*script|%3c\s*script|javascript\s*:|on(?:error|load|mouseover)\s*=|%3c(?:svg|img|iframe)\b)'}
+severity: high
+risk_score: 75
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Initial Access, technique_id: T1189}
+recommendation: Preserve the request, review output encoding and CSP controls, and check whether the payload was reflected.

@@ -1,0 +1,17 @@
+id: cron_job_suspicious_modification
+name: Suspicious Cron Job Modification
+description: Detection of cron job modifications that execute suspicious commands or scripts.
+version: 1
+enabled: true
+match:
+  source_types: [auditd, audit]
+  event_types: [file_modification]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(/etc/cron|crontab|\.cron)'}
+    - {field: operation, operator: regex, value: '(?i)(write|append|modify)'}
+severity: high
+risk_score: 75
+group_by: [uid, username]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Persistence, technique_id: T1053.003}
+recommendation: Review cron jobs regularly. Restrict cron access with /etc/cron.allow and .deny.

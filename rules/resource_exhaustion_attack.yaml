@@ -1,0 +1,17 @@
+id: resource_exhaustion_attack
+name: Resource Exhaustion/DoS Attack Pattern
+description: Detection of potential DoS or resource exhaustion attacks through file descriptors, memory, or processes.
+version: 1
+enabled: true
+match:
+  source_types: [kernel, auditd]
+  event_types: [system_call, kernel_alert]
+  conditions:
+    - {field: message, operator: regex, value: '(?i)(too many open files|Cannot allocate memory|fork failed|stack exhaustion|OOM killer)'}
+    - {field: source_process, operator: regex, value: '(?i)(apache|nginx|java|mysql|node|python)'}
+severity: high
+risk_score: 70
+group_by: [source_process, uid]
+threshold: {count: 3, window_seconds: 300}
+mitre: {tactic: Impact, technique_id: T1499}
+recommendation: Implement rate limiting and resource quotas. Monitor system resources.

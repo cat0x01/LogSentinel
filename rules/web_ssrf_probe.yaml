@@ -1,0 +1,16 @@
+id: web_ssrf_probe
+name: Server-Side Request Forgery Indicator
+description: Detects requests attempting to make the application access loopback, link-local, or cloud metadata endpoints.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(169\.254\.169\.254|metadata\.google\.internal|localhost(?::\d+)?|127\.0\.0\.1(?::\d+)?|file://|gopher://)'}
+severity: high
+risk_score: 80
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Review URL-fetching functionality and restrict egress to internal and metadata address ranges.

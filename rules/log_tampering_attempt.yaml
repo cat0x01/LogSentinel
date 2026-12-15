@@ -1,0 +1,17 @@
+id: log_tampering_attempt
+name: Log Tampering or Deletion Attempt
+description: Detection of attempts to modify or delete system and application logs.
+version: 1
+enabled: true
+match:
+  source_types: [auditd, audit]
+  event_types: [file_modification, file_deletion]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(/var/log|/var/log/auth|/var/log/syslog|/var/log/messages|\.log$)'}
+    - {field: operation, operator: regex, value: '(?i)(unlink|delete|truncate|write)'}
+severity: critical
+risk_score: 90
+group_by: [uid, username, path]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Defense Evasion, technique_id: T1070.004}
+recommendation: Protect logs with write-once storage. Forward logs to centralized SIEM. Enable auditd.

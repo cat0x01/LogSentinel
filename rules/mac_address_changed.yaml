@@ -1,0 +1,15 @@
+id: mac_address_changed
+name: Network MAC Address Changed
+description: Detects host MAC address modification recorded by macchanger.
+version: 1
+enabled: true
+match:
+  source_types: [network]
+  event_types: [network_configuration]
+  conditions: [{field: action, operator: equals, value: mac_change}]
+severity: medium
+risk_score: 55
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Defense Evasion, technique_id: T1036}
+recommendation: Confirm privacy or administrative intent and review network identity changes.

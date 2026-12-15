@@ -1,0 +1,18 @@
+id: suspicious_outbound_connection
+name: Suspicious Outbound Network Connection
+description: Detection of suspicious outbound connections from system services or non-standard ports.
+version: 1
+enabled: true
+match:
+  source_types: [firewall, netflow, auditd]
+  event_types: [network_connection]
+  conditions:
+    - {field: destination_port, operator: regex, value: '^(6666|6667|6697|8888|9999|31337)$'}
+    - {field: protocol, operator: equals, value: tcp}
+    - {field: source_process, operator: regex, value: '(?i)(apache|nginx|www-data|mysql|postgres|java)'}
+severity: high
+risk_score: 75
+group_by: [source_ip, destination_ip, destination_port]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Command and Control, technique_id: T1071}
+recommendation: Review firewall egress rules. Monitor outbound connections from services.

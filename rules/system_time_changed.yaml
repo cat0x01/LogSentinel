@@ -1,0 +1,15 @@
+id: system_time_changed
+name: System Time Changed
+description: Detects manual or substantial system clock changes.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(time has been changed|system clock.*(changed|jumped)|Changed local time)'}]
+severity: medium
+risk_score: 55
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Defense Evasion, technique_id: T1070.006}
+recommendation: Confirm time synchronization health and whether the change was authorized.

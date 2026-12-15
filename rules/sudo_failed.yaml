@@ -1,0 +1,15 @@
+id: sudo_failed
+name: Failed Sudo Authentication
+description: Failed sudo authentication.
+version: 1
+enabled: true
+match:
+  source_types: [sudo]
+  event_types: [sudo_authentication]
+  conditions: [{field: outcome, operator: equals, value: failure}]
+severity: medium
+risk_score: 45
+group_by: [username]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Privilege Escalation, technique_id: T1548}
+recommendation: Verify the user's intent and endpoint state.

@@ -1,0 +1,16 @@
+id: web_jndi_rce_probe
+name: JNDI Remote Code Execution Probe
+description: Detects Log4Shell-style JNDI lookup expressions in HTTP request paths and query strings.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(\$\{\s*jndi\s*:|%24%7b\s*jndi\s*%3a|ldap(?:s)?://|rmi://|dns://)'}
+severity: critical
+risk_score: 90
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Check affected Java services and Log4j versions immediately, then search egress, DNS, and process logs for follow-on activity.

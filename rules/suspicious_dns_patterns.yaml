@@ -1,0 +1,16 @@
+id: suspicious_dns_patterns
+name: Suspicious DNS Query Patterns
+description: Detection of DNS queries indicating C2 beaconing, data exfiltration, or tunneling.
+version: 1
+enabled: true
+match:
+  source_types: [dns, network]
+  event_types: [dns_query]
+  conditions:
+    - {field: query_name, operator: regex, value: '(?i)(\.bit$|\.onion$|\.i2p$|dga-|beaconing|exfil)'}
+severity: high
+risk_score: 75
+group_by: [source_ip, query_name]
+threshold: {count: 5, window_seconds: 300}
+mitre: {tactic: Command and Control, technique_id: T1071}
+recommendation: Monitor DNS query logs. Block known malicious domains.

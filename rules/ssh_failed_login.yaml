@@ -1,0 +1,15 @@
+id: ssh_failed_login
+name: Failed SSH Login
+description: A failed SSH authentication attempt.
+version: 1
+enabled: true
+match:
+  source_types: [ssh]
+  event_types: [ssh_authentication]
+  conditions: [{field: outcome, operator: equals, value: failure}]
+severity: low
+risk_score: 20
+group_by: [source_ip, username]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Credential Access, technique_id: T1110}
+recommendation: Review the source and targeted account.

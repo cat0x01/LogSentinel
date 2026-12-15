@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block heading %}Security overview{% endblock %}{% block content %}
+<div class="stat-grid">
+{% for label,value,icon,tone in [('Events today',stats.events_today,'activity','cyan'),('Open alerts',stats.open_alerts,'shield-exclamation','amber'),('Critical alerts',stats.critical_alerts,'exclamation-octagon','red'),('High alerts',stats.high_alerts,'fire','orange'),('Active incidents',stats.active_incidents,'diagram-3','violet'),('Monitored sources',stats.monitored_sources,'hdd-network','green')] %}
+<article class="stat {{tone}}"><div><span>{{label}}</span><strong>{{value}}</strong></div><i class="bi bi-{{icon}}"></i></article>{% endfor %}</div>
+<div class="dashboard-grid"><article class="panel chart-panel"><div class="panel-head"><h2>Alert activity</h2><span>Last 24 hours</span></div><canvas id="trend"></canvas></article>
+<article class="panel"><div class="panel-head"><h2>Severity</h2><span>Open queue</span></div><canvas id="severity"></canvas></article></div>
+<article class="panel"><div class="panel-head"><h2>Latest alerts</h2><a href="/alerts">View all <i class="bi bi-arrow-right"></i></a></div>
+<div class="table-responsive"><table><thead><tr><th>ID</th><th>Severity</th><th>Detection</th><th>Source</th><th>User</th><th>Status</th><th>Last seen</th></tr></thead><tbody>
+{% for a in alerts %}<tr><td><a href="/alerts/{{a.id}}">#{{a.id}}</a></td><td><span class="severity {{a.severity}}">{{a.severity}}</span></td><td><a href="/alerts/{{a.id}}">{{a.title}}</a></td><td><code>{{a.source_ip or '—'}}</code></td><td>{{a.username or '—'}}</td><td><span class="status {{a.status}}">{{a.status|replace('_',' ')}}</span></td><td>{{a.last_seen.strftime('%H:%M:%S')}}</td></tr>
+{% else %}<tr><td colspan="7" class="empty">No alerts yet. Real system sources are being monitored.</td></tr>{% endfor %}</tbody></table></div></article>
+{% endblock %}{% block scripts %}<script src="/static/js/dashboard.js"></script>{% endblock %}

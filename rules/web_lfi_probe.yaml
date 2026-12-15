@@ -1,0 +1,16 @@
+id: web_lfi_probe
+name: Local File Inclusion Probe
+description: Detects requests targeting operating-system files or PHP filter wrappers.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(/(?:etc/(?:passwd|shadow|hosts)|proc/self/environ|windows/win\.ini)|php://filter|%2fetc%2f(?:passwd|shadow))'}
+severity: critical
+risk_score: 85
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Investigate the application endpoint and ensure include paths cannot be controlled by requests.

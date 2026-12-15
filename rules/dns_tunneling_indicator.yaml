@@ -1,0 +1,16 @@
+id: dns_tunneling_indicator
+name: DNS Tunneling Indicator
+description: Detects unusually long, encoded-looking DNS labels in resolver or named logs.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions:
+    - {field: message, operator: regex, value: '(?i)(query|client).*\b[a-z0-9]{45,}\.(?:[a-z0-9-]+\.)+[a-z]{2,}\b'}
+severity: high
+risk_score: 70
+group_by: [hostname]
+threshold: {count: 10, window_seconds: 300}
+mitre: {tactic: Command and Control, technique_id: T1071.004}
+recommendation: Validate the queried domain and client, then investigate for DNS-based command-and-control or data exfiltration.

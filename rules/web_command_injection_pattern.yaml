@@ -1,0 +1,16 @@
+id: web_command_injection_pattern
+name: OS Command Injection Indicator
+description: Detects shell operators, command substitution, and Unix or Windows command execution indicators in a request path or query string.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(?:[;|`]|%3b|%7c|%60|%26%26|&&|\$\(|%24%28)(?:\s|%20|\+)*(?:id|whoami|uname|hostname|cat|ls|pwd|curl|wget|nc|bash|sh|cmd(?:\.exe)?|powershell)(?:\s|%20|\+|$)|(?:/bin/(?:ba)?sh|cmd\.exe|powershell(?:\.exe)?)'}
+severity: critical
+risk_score: 90
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Execution, technique_id: T1059}
+recommendation: Preserve the request, inspect application and process logs for command execution, and isolate the application if execution is confirmed.

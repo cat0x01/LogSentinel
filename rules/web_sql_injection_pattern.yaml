@@ -1,0 +1,16 @@
+id: web_sql_injection_pattern
+name: SQL Injection Indicator
+description: Conservative SQL injection indicators in a request path.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions:
+    - {field: path, operator: regex, value: '(?i)(%27|union(?:%20|\+)select|or(?:%20|\+)1(?:=|%3D)1)'}
+severity: high
+risk_score: 70
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 120}
+mitre: {tactic: Initial Access, technique_id: T1190}
+recommendation: Review request handling and parameterized query controls.

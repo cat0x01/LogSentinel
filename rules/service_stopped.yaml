@@ -1,0 +1,12 @@
+id: service_stopped
+name: Security Service Stopped
+description: A service stop was recorded.
+version: 1
+enabled: true
+match: {source_types: [auditd], event_types: [service_stopped], conditions: []}
+severity: critical
+risk_score: 85
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Defense Evasion, technique_id: T1562}
+recommendation: Restore the security control and determine who stopped it.

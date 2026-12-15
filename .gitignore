@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.logsentinel_history
+storage/*.db
+storage/*.log*
+storage/exports/*
+!storage/exports/.gitkeep

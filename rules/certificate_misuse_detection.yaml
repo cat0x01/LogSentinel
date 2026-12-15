@@ -1,0 +1,16 @@
+id: certificate_misuse_detection
+name: SSL/TLS Certificate Misuse Detection
+description: Detection of self-signed certificates, expired certificates, or certificate validation failures.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache, web_application]
+  event_types: [ssl_error, tls_error]
+  conditions:
+    - {field: error, operator: regex, value: '(?i)(certificate_expired|self.?signed|untrusted|verification.*failed|CN.*mismatch)'}
+severity: medium
+risk_score: 60
+group_by: [source_ip, host]
+threshold: {count: 5, window_seconds: 300}
+mitre: {tactic: Defense Evasion, technique_id: T1557}
+recommendation: Implement certificate pinning. Use trusted CAs. Monitor certificate validity.

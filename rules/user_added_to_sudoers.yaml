@@ -1,0 +1,17 @@
+id: user_added_to_sudoers
+name: User Added to Sudoers or Privileged Groups
+description: Detection of unauthorized user additions to sudoers file or privileged groups (sudo, wheel, root).
+version: 1
+enabled: true
+match:
+  source_types: [auditd, audit]
+  event_types: [file_modification]
+  conditions:
+    - {field: path, operator: equals, value: /etc/sudoers}
+    - {field: operation, operator: regex, value: '(?i)(write|modify|append)'}
+severity: critical
+risk_score: 85
+group_by: [uid, username]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Persistence, technique_id: T1548.001}
+recommendation: Validate all sudoers modifications. Only authorized admins should edit /etc/sudoers.

@@ -1,0 +1,117 @@
+/* Event Details - Dark Theme Styling */
+
+/* Pre/code blocks - Dark theme */
+pre {
+  white-space: pre-wrap !important;
+  background: #050a12 !important;
+  color: #8cd9e5 !important;
+  padding: 15px !important;
+  border: 1px solid #202d43 !important;
+  border-radius: 6px !important;
+  max-height: 500px !important;
+  overflow-x: auto !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  word-wrap: break-word !important;
+}
+
+code {
+  color: #7ed8e4 !important;
+  background: #0d1422 !important;
+  padding: 2px 6px !important;
+  border-radius: 3px !important;
+  font-family: 'Monaco', 'Courier New', monospace !important;
+}
+
+/* Status badges with dark theme */
+.status {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+  text-transform: uppercase !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+  border: 1px solid !important;
+}
+
+.status.success {
+  color: #6ee7b1 !important;
+  background: #29d39114 !important;
+  border-color: #29d39155 !important;
+}
+
+.status.failure {
+  color: #ff8764 !important;
+  background: #ff734718 !important;
+  border-color: #ff734755 !important;
+}
+
+.status.unknown {
+  color: #8291a8 !important;
+  background: #202a3b !important;
+  border-color: #46536a !important;
+}
+
+/* Severity badges with dark theme */
+.severity {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+  text-transform: uppercase !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+  border: 1px solid !important;
+}
+
+.severity.critical {
+  color: #ff7690 !important;
+  background: #ff3b5c18 !important;
+  border-color: #ff3b5c55 !important;
+}
+
+.severity.high {
+  color: #ff8764 !important;
+  background: #ff734718 !important;
+  border-color: #ff734755 !important;
+}
+
+.severity.medium {
+  color: #ffd058 !important;
+  background: #f5bd3218 !important;
+  border-color: #f5bd3255 !important;
+}
+
+.severity.low {
+  color: #63e7f5 !important;
+  background: #24d8ee18 !important;
+  border-color: #24d8ee55 !important;
+}
+
+.severity.info {
+  color: #78a7ff !important;
+  background: #4287ff18 !important;
+  border-color: #4287ff55 !important;
+}
+
+/* Link styling */
+a {
+  color: #24d8ee !important;
+  text-decoration: none !important;
+}
+
+a:hover {
+  color: #7ef6ff !important;
+  text-decoration: underline !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  pre {
+    max-height: 300px !important;
+    font-size: 11px !important;
+  }
+}

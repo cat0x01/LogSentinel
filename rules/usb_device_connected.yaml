@@ -1,0 +1,15 @@
+id: usb_device_connected
+name: USB Storage Device Connected
+description: Detects attachment of a USB mass-storage device.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(USB Mass Storage device detected|usb-storage .* device found|scsi.*Direct-Access.*USB)'}]
+severity: medium
+risk_score: 45
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Initial Access, technique_id: T1091}
+recommendation: Confirm the device is approved and inspect subsequent mount and file activity.

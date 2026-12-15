@@ -1,0 +1,15 @@
+id: system_reboot
+name: Unexpected System Reboot
+description: Records system startup or reboot events for investigation correlation.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(Linux version .* boot|systemd.*Startup finished|reboot: Restarting system)'}]
+severity: low
+risk_score: 30
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Impact, technique_id: T1529}
+recommendation: Verify the reboot against maintenance and inspect preceding critical events.

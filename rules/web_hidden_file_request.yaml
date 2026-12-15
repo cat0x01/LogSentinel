@@ -1,0 +1,15 @@
+id: web_hidden_file_request
+name: Hidden File Enumeration
+description: Detects requests for Unix-style hidden files outside the known sensitive-path rule.
+version: 1
+enabled: true
+match:
+  source_types: [nginx, apache]
+  event_types: [web_request]
+  conditions: [{field: path, operator: regex, value: '(?i)/\.(?:ssh|aws|docker|npmrc|htaccess|htpasswd|bash_history)'}]
+severity: high
+risk_score: 70
+group_by: [source_ip]
+threshold: {count: 1, window_seconds: 180}
+mitre: {tactic: Discovery, technique_id: T1083}
+recommendation: Verify the file cannot be served and inspect adjacent requests.

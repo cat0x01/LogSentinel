@@ -1,0 +1,15 @@
+id: ssh_host_key_changed
+name: SSH Host Key Changed
+description: Detects SSH host key regeneration or replacement messages.
+version: 1
+enabled: true
+match:
+  source_types: [syslog, journal]
+  event_types: [generic]
+  conditions: [{field: message, operator: regex, value: '(?i)(ssh host key.*(changed|generated|regenerated)|Generating public/private .* key pair)'}]
+severity: high
+risk_score: 70
+group_by: [hostname]
+threshold: {count: 1, window_seconds: 300}
+mitre: {tactic: Credential Access, technique_id: T1556}
+recommendation: Validate host-key maintenance and distribute the verified fingerprint securely.

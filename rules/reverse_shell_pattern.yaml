@@ -1,0 +1,16 @@
+id: reverse_shell_pattern
+name: Reverse Shell Pattern Detection
+description: Detection of common reverse shell commands in logs and process execution.
+version: 1
+enabled: true
+match:
+  source_types: [auditd, kernel, bash_history]
+  event_types: [command_execution, process_execution]
+  conditions:
+    - {field: command, operator: regex, value: '(?i)(/bin/bash|-i.*(&|@).*(|< )/dev/tcp|exec|sh -i|python.*socket|perl.*socket|nc.*-e|ncat.*-e|netcat|mkfifo)'}
+severity: critical
+risk_score: 90
+group_by: [uid, process_name, source_ip]
+threshold: {count: 1, window_seconds: 60}
+mitre: {tactic: Execution, technique_id: T1059}
+recommendation: Disable bash history modification. Monitor process execution for shell spawning.
